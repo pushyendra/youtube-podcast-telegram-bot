@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+# Downloaded tools and local artifacts
+*.exe
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
