@@ -1,20 +1,73 @@
-# YouTube Podcast Telegram Bot
+<a id="top"></a>
 
-Turn a YouTube podcast episode into a short overview and detailed interview Q&A in Telegram. The bot reviews captions from the perspective of a specialist in the episode’s topic and identifies interesting questions about explanations, evidence, tradeoffs, misconceptions and practical lessons.
+<div align="center">
 
-There is **no fixed question-count limit**. Questions stay in episode order, and answers preserve details from the podcast, including examples, qualifications and follow-up discussion. Extraction depends on caption quality and the selected AI model; completeness is not guaranteed.
+![YouTube Podcast Telegram Bot — long conversations, interesting questions, detailed answers](docs/assets/banner.svg)
 
-## Features
+# 🎙️ YouTube Podcast Telegram Bot
 
-- Private-chat access restricted to one configured Telegram user.
-- YouTube captions, including automatic captions; no audio transcription service required.
-- Detailed answers grounded in the episode, with no intentional addition of outside knowledge.
-- Multiple AI providers, including OpenAI-compatible endpoints such as Apinex.
-- Automatic `.env` loading with no third-party Node.js packages.
-- Bounded AI rate-limit retries and JSON validation.
-- Automatic splitting of long replies into Telegram messages.
+### Turn the conversation into something you can come back to.
 
-## Requirements
+Send a YouTube link. Get the interesting questions, detailed answers, and a clear overview — inside Telegram.
+
+[![Node.js](https://img.shields.io/badge/Node.js-22.1%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
+[![Dependencies](https://img.shields.io/badge/npm_dependencies-zero-56e0cf?style=flat-square)](#requirements)
+[![GitHub stars](https://img.shields.io/github/stars/pushyendra/youtube-podcast-telegram-bot?style=flat-square&color=f2c76b)](https://github.com/pushyendra/youtube-podcast-telegram-bot/stargazers)
+
+[Quick start](#quick-start-on-windows) · [Preview](#a-peek-at-the-response) · [Providers](#ai-providers) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+
+</div>
+
+---
+
+## More than a short summary
+
+The best part of a podcast is often buried halfway through a long answer: a useful example, a surprising tradeoff, or the follow-up question that makes everything click. This bot is built to bring those details back into view.
+
+It reads the episode’s captions with a **topic specialist’s perspective**, identifies substantive interview questions, and keeps the explanations that make the answers useful.
+
+| 🧠 Questions with substance | 📖 Answers with context | 💬 A familiar place to read |
+| --- | --- | --- |
+| Mechanisms, misconceptions, evidence and practical lessons. | Examples, reasoning, qualifications and meaningful follow-ups from the episode. | A title, overview and detailed Q&A delivered to your Telegram chat. |
+
+**No fixed question-count cap.** Questions stay in episode order. The bot aims to capture every interesting answered question it identifies, rather than stopping at a top-ten list. Caption quality and model behavior still affect completeness.
+
+## A peek at the response
+
+> **Illustrative example — invented to show the format, not output from a real episode.**
+>
+> **Building a study habit that survives busy weeks**
+>
+> **Summary**
+>
+> A conversation about making practice manageable, using feedback, and adjusting a routine when time is limited.
+>
+> **1. Q: Why start with a small daily session?**
+>
+> **A:** The guest describes a shorter session as easier to fit into an unpredictable day. In their example, they set aside ten minutes after breakfast instead of waiting for an uninterrupted evening. The goal is to establish a repeatable routine first, then expand it when the schedule allows.
+>
+> They also distinguish showing up from making progress: a small session still needs a specific task and feedback. Simply keeping a streak is not enough.
+>
+> **2. Q: What should change when the routine stops working?**
+>
+> **A:** The guest suggests identifying the obstacle before changing the whole plan. If timing is the problem, move the session; if the task is unclear, define a smaller next step. They describe reviewing the routine weekly and preserving what is already working.
+>
+> *The real response continues for as many interesting answered questions as the episode supports.*
+
+## Small setup. Useful details.
+
+- **🔐 Your chat, your bot:** access is restricted to your configured Telegram user.
+- **🔌 Your AI provider:** OpenAI, Anthropic, Gemini, Groq, OpenRouter or a compatible endpoint.
+- **📝 Captions to Q&A:** uses available YouTube captions, including automatic captions.
+- **🧩 Answers across sections:** merges recognized continuations so later details can stay with the original question.
+- **📬 Long replies welcome:** splits detailed output across Telegram messages automatically.
+- **🛠️ Simple to run:** one Node.js script, a local `.env`, and no npm packages to install.
+- **🔁 Recovery built in:** bounded rate-limit retries and validation of model responses.
+
+<a id="requirements"></a>
+
+## 🧰 Requirements
 
 - Node.js **22.1 or newer** (`URL.parse` is required).
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation), available on PATH or configured with `YTDLP_PATH`.
@@ -29,7 +82,16 @@ yt-dlp --version
 
 No `npm install` step is needed. Downloaded tools such as `yt-dlp.exe` are not distributed with this source repository.
 
-## Quick start on Windows
+<a id="quick-start-on-windows"></a>
+
+## 🚀 Quick start on Windows
+
+Clone the repository and enter the folder:
+
+```powershell
+git clone https://github.com/pushyendra/youtube-podcast-telegram-bot.git
+cd youtube-podcast-telegram-bot
+```
 
 ### 1. Configure the bot
 
@@ -87,7 +149,9 @@ Send a public YouTube podcast link in your private chat with the bot. The bot re
 
 Restart after editing `.env` or updating the code. Run only one polling process for a given bot token.
 
-## Configuration
+<a id="configuration"></a>
+
+## ⚙️ Configuration
 
 The bot loads `.env` from the script’s directory, even if you launch it from another working directory. Existing process environment variables take precedence. Old PowerShell settings can override changes in `.env`; remove those settings or open a terminal that does not inherit them. Values containing `#` should be quoted.
 
@@ -106,7 +170,9 @@ The bot loads `.env` from the script’s directory, even if you launch it from a
 
 Replies are in English regardless of caption language.
 
-## AI providers
+<a id="ai-providers"></a>
+
+## 🔌 AI providers
 
 Use a key and model ID from the same provider. To switch, edit `.env` and restart.
 
@@ -121,7 +187,17 @@ Use a key and model ID from the same provider. To switch, edit `.env` and restar
 
 Custom base URLs must use HTTPS, except local loopback HTTP endpoints. A URL such as `https://api.apinex.bond/v1` is accepted; a trailing `/chat/completions` is normalized automatically. Providers using a different protocol need a separate integration.
 
-## How the bot works
+<a id="how-the-bot-works"></a>
+
+## 🗺️ How the bot works
+
+```mermaid
+flowchart LR
+    A[YouTube link] --> B[Episode captions]
+    B --> C[Specialist Q&A extraction]
+    C --> D[Detailed answers + overview]
+    D --> E[Telegram messages]
+```
 
 1. Poll Telegram for private messages from the configured user.
 2. Extract a supported YouTube video URL from the message or caption.
@@ -133,7 +209,9 @@ Custom base URLs must use HTTPS, except local loopback HTTP endpoints. A URL suc
 
 Temporary caption files are removed after reading. The bot sends caption text to the selected AI provider and sends generated notes to Telegram. It does not persist transcripts or summaries locally. Provider-side retention depends on that provider’s settings and policies.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+
+## 🩺 Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -147,17 +225,27 @@ Temporary caption files are removed after reading. The bot sends caption text to
 | Bot does not reply | Confirm the process is running, chat is private and `TELEGRAM_USER_ID` matches the sender. |
 | Telegram conflict or active webhook | Stop duplicate polling processes. This script expects a bot without an active webhook. |
 
-### Rate-limit handling
+<details>
+<summary><strong>What happens when the provider rate-limits a request?</strong></summary>
+
 
 AI requests retry HTTP 429 up to three times. The bot honors a valid `Retry-After` value when the wait is at most 60 seconds; otherwise it reports the longer delay. Without that header, waits are 5, 10 and 20 seconds. Recognized exhausted-quota or credit errors stop immediately. Retries cannot restore credits or increase account limits. Telegram calls do not use this AI retry policy.
 
-### Model response handling
+</details>
+
+<details>
+<summary><strong>What happens when a model returns invalid JSON?</strong></summary>
+
 
 Complete JSON objects wrapped in Markdown or introductory text are accepted and required fields are validated. Chat Completions integrations retry malformed, empty, incomplete or output-limited notes once from the original source. Missing completions and refusals produce separate errors. Apinex requests use temperature `0`. These format retries are not implemented for the separate OpenAI Responses or Anthropic paths.
 
+</details>
+
 Long episodes require multiple requests and can consume significant provider allowance. A failed episode currently has no checkpoint/resume support; resending its link starts processing again.
 
-## Limitations and operation
+<a id="limitations-and-operation"></a>
+
+## 📌 Limitations and operation
 
 - Designed for one user and sequential processing, not a multi-user hosted service.
 - Uses captions only; automatic captions and inferred speakers can be inaccurate.
@@ -168,7 +256,9 @@ Long episodes require multiple requests and can consume significant provider all
 - Some provider paths cap output at 4,500 tokens per request. A detailed section may exceed model limits.
 - Run one instance on an always-on machine for continuous availability. GitHub stores the source; pushing it does not host the bot.
 
-## Development and tests
+<a id="development-and-tests"></a>
+
+## 🧪 Development and tests
 
 ```powershell
 node --check podcast-bot.mjs
@@ -184,5 +274,24 @@ Tests use simulated AI responses; they do not spend API credits or send Telegram
 | `.env.example` | Blank configuration template |
 | `.gitignore` | Excludes private credentials, downloaded binaries and local artifacts |
 | `README.md` | Setup, usage, architecture and troubleshooting |
+| `docs/assets/banner.svg` | Repository banner, stored locally with the project |
 
 Before publishing changes, run the checks above and review staged files. Never commit `.env`, API keys, Telegram tokens or downloaded executables.
+
+## 🤝 Make it better
+
+Found a missed question, a confusing answer, or a provider that behaves differently? [Open an issue](https://github.com/pushyendra/youtube-podcast-telegram-bot/issues) with the steps to reproduce, your provider and model name, and the error message. Leave out API keys, bot tokens and private transcripts.
+
+Pull requests for caption handling, answer continuity, provider compatibility and documentation are welcome. Keep changes focused and run the local tests before submitting.
+
+---
+
+<div align="center">
+
+**Good conversations deserve useful notes.**
+
+If this bot helps you get more from your podcasts, [give it a star ⭐](https://github.com/pushyendra/youtube-podcast-telegram-bot).
+
+[Back to top ↑](#top)
+
+</div>
